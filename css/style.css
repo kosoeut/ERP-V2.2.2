@@ -71,20 +71,23 @@ th[data-sortable="1"]:hover {
 .tab-btn:hover { background: #f1f5f9; color: #0f172a; }
 .tab-btn.active { background: #2563eb !important; color: #ffffff !important; }
 
-/* Inputs & Buttons (:where keeps 0 specificity so Tailwind w-24/w-36/w-48 always work!) */
+/* Inputs: width uses :where() so Tailwind w-24/w-36/w-48 always win; border, padding & font-size stay uniform across all forms */
 :where(.input-field) {
-  display: block;
   width: 100%;
-  border: 1px solid #cbd5e1;
+}
+input.input-field, select.input-field, textarea.input-field, .input-field {
+  display: block;
+  border: 1px solid #cbd5e1 !important;
   border-radius: 0.5rem;
   padding: 0.42rem 0.65rem;
-  font-size: 0.82rem;
-  background-color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  background-color: #ffffff !important;
   color: #0f172a;
 }
-:where(.input-field):focus {
+input.input-field:focus, select.input-field:focus, textarea.input-field:focus, .input-field:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #2563eb !important;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
@@ -212,8 +215,8 @@ button.btn-danger:hover, .btn-danger:hover { background-color: #b91c1c !importan
 
 /* === Mobile-Friendly UI/UX === */
 @media (max-width: 768px) {
-  :where(.input-field) {
-    font-size: 16px;
+  input.input-field, select.input-field, textarea.input-field, .input-field {
+    font-size: 16px !important;
     min-height: 40px;
   }
 
